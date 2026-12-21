@@ -1,0 +1,202 @@
+:root {
+  --peacock: #0e3b43;
+  --deep: #07262c;
+  --gold: #e8b84b;
+  --kumkum: #651425;
+  --plaster: #e6ebe8;
+  --white: #fff;
+  --ink: #10292d;
+  --ink-soft: #45595c;
+  --on-dark: #f1f5f2;
+  --on-dark-soft: #bfd0cf;
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --space: clamp(4.5rem, 10vw, 9rem);
+  --gap: clamp(1rem, 2vw, 1.75rem);
+  --display: "Young Serif", "Bookman Old Style", Georgia, serif;
+  --body: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.2rem; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--plaster); color: var(--ink); font: 400 1.0625rem/1.6 var(--body); }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+h1, h2, p, address { margin: 0; }
+h1, h2 { font-family: var(--display); font-weight: 400; text-wrap: balance; letter-spacing: -0.015em; }
+h2 { font-size: clamp(2rem, 3.8vw, 3.25rem); line-height: 1.1; }
+h2 + p { margin-top: 1.1rem; max-width: 34rem; text-wrap: pretty; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+:is(.gifts, .walls, .canvas, .tables, dialog) :focus-visible { outline-color: var(--peacock); }
+
+.skip { position: absolute; left: -999px; z-index: 20; background: var(--gold); color: var(--deep); padding: .75rem 1rem; }
+.skip:focus { left: 1rem; top: 1rem; }
+
+/* Header */
+.bar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 2rem;
+  padding: .8rem var(--gutter);
+  background: var(--peacock); color: var(--on-dark);
+}
+.brand { display: flex; align-items: center; gap: .7rem; margin-right: auto; color: var(--gold); text-decoration: none; font: 400 1.65rem/1 var(--display); }
+.brand img { width: 2.9rem; }
+.bar nav { display: flex; gap: 2rem; }
+.bar nav a { text-decoration: none; padding: .5rem 0; }
+.bar nav a:hover { color: var(--gold); }
+
+.button {
+  display: inline-block; padding: .95rem 1.7rem;
+  background: var(--gold); color: var(--deep);
+  font-weight: 600; line-height: 1.2; text-decoration: none;
+  transition: background-color .15s;
+}
+.button:hover { background: #f6cf74; }
+.button.small { padding: .7rem 1.15rem; }
+.textlink { font-weight: 500; text-underline-offset: .35em; text-decoration-color: var(--gold); text-decoration-thickness: 2px; padding: .6rem 0; }
+.textlink:hover { color: var(--gold); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: 2.2rem; }
+
+/* Hero */
+.hero {
+  display: grid; grid-template-columns: 1.1fr 1fr; align-items: end; gap: clamp(2rem, 5vw, 5rem);
+  padding: 1.5rem var(--gutter) 0;
+  background: var(--peacock); color: var(--on-dark);
+}
+.hero-text { align-self: center; padding-block: 3rem; }
+h1 { font-size: clamp(2.9rem, 6.3vw, 6rem); line-height: 1.02; letter-spacing: -0.025em; }
+.hero-text p { margin-top: 1.8rem; max-width: 29rem; font-size: 1.2rem; color: var(--on-dark-soft); }
+.house { width: 100%; max-height: calc(100svh - 6.5rem); min-height: 30rem; }
+.roof { stroke-dasharray: 1; animation: roof 1.3s cubic-bezier(.6, 0, .2, 1) both; }
+@keyframes roof { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* A product: photo, name, size */
+.piece { display: block; width: 100%; text-align: left; align-self: start; }
+.photo { display: block; overflow: hidden; background: var(--white); }
+.photo img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.name { display: block; margin-top: .9rem; font-weight: 600; line-height: 1.35; }
+.spec { display: block; color: var(--ink-soft); font-size: .97rem; }
+.piece:hover .name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; text-decoration-color: var(--gold); }
+
+/* Gift finder */
+.gifts { display: grid; grid-template-columns: minmax(15rem, 1fr) 2.6fr; gap: clamp(2rem, 5vw, 5rem); padding: var(--space) var(--gutter); }
+.gifts > * { min-width: 0; }
+.occasions { display: flex; flex-direction: column; align-items: flex-start; gap: .15rem; margin-top: 1.8rem; }
+.occasions label { position: relative; cursor: pointer; }
+.occasions input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.occasions span { display: block; padding: .55rem 0; font-size: 1.2rem; color: var(--ink-soft); border-bottom: 3px solid transparent; }
+.occasions label:hover span { color: var(--ink); }
+.occasions input:checked + span { color: var(--ink); font-weight: 600; border-color: var(--gold); }
+.occasions input:focus-visible + span { outline: 3px solid var(--peacock); outline-offset: 3px; }
+.picks { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+.picks .photo img { aspect-ratio: 4 / 5; }
+
+/* Peacocks */
+.peacocks {
+  display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center;
+  padding: var(--space) var(--gutter) var(--space) 0;
+  background: var(--deep); color: var(--on-dark);
+}
+.peacocks h2, .pooja h2, .visit h2 { color: var(--gold); }
+.peacocks .spec { color: var(--on-dark-soft); }
+.peacocks .big .photo img { aspect-ratio: 1080 / 948; }
+.peacocks .big .name, .peacocks .big .spec { padding-left: var(--gutter); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 2.5rem; }
+
+/* 3D wall art rail */
+.walls { padding: var(--space) 0; }
+.head { display: grid; grid-template-columns: 1fr auto; align-items: end; padding: 0 var(--gutter); }
+.head h2, .head p { grid-column: 1; }
+.rail-nav { grid-column: 2; grid-row: 1 / 3; display: flex; gap: .5rem; }
+.rail-nav button { width: 3.25rem; height: 3.25rem; display: grid; place-items: center; background: var(--peacock); color: var(--gold); }
+.rail-nav button:disabled { background: #cbd5d2; color: #7b8c8c; cursor: default; }
+.rail-nav svg, .close svg { width: 1.4rem; fill: none; stroke: currentColor; stroke-width: 2.2; }
+.rail { display: grid; grid-auto-flow: column; grid-auto-columns: min(21rem, 72vw); gap: 1.5rem; margin-top: 2rem; padding: .5rem var(--gutter) 1rem; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: var(--gutter); scrollbar-width: none; }
+.rail::-webkit-scrollbar { display: none; }
+.rail .piece { scroll-snap-align: start; }
+
+/* Pooja room */
+.pooja { display: grid; grid-template-columns: 1.15fr repeat(3, 1fr); gap: var(--gap); padding: clamp(4rem, 8vw, 7rem) var(--gutter); background: var(--kumkum); color: var(--on-dark); }
+.pooja-text { align-self: center; padding-right: 1rem; }
+.pooja .spec { color: #e6c9c6; }
+.pooja h2, .plants-text h2 { font-size: clamp(1.9rem, 2.9vw, 2.75rem); }
+
+/* Canvas */
+.canvas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem var(--gap); padding: var(--space) var(--gutter); }
+.canvas-text, .plants-text, .vases-text { align-self: center; padding-right: 1.5rem; }
+.canvas .photo img { aspect-ratio: 1; }
+
+/* Vases, plants, pebbles */
+.tables { background: var(--white); padding: var(--space) var(--gutter); }
+.vases { display: grid; grid-template-columns: 1.2fr 1.2fr 1fr; gap: var(--gap); }
+.vases-text { order: 3; padding: 0 0 0 1.5rem; }
+.plants { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem var(--gap); margin-top: var(--space); }
+.plants .photo { background: var(--plaster); }
+.plants .photo img { mix-blend-mode: multiply; }
+.pebbles { margin-top: var(--space); }
+.bowls { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(1rem, 3vw, 3rem); margin-top: 2.5rem; }
+.bowls .photo { border-radius: 50%; }
+.bowls .piece { text-align: center; }
+
+/* Visit */
+.visit { display: grid; grid-template-columns: 1fr 1.2fr; align-items: center; gap: clamp(2.5rem, 8vw, 8rem); padding: var(--space) var(--gutter); background: var(--peacock); color: var(--on-dark); }
+.seal { width: min(100%, 30rem); justify-self: end; }
+address { margin-top: 1.6rem; font-style: normal; font-size: clamp(1.2rem, 1.8vw, 1.5rem); line-height: 1.55; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; padding: 1.5rem var(--gutter); background: var(--deep); color: var(--on-dark-soft); font-size: .97rem; }
+
+/* Product detail */
+dialog { width: min(58rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; border: 0; background: var(--white); color: var(--ink); overflow: auto; }
+dialog[open] { display: grid; grid-template-columns: 1.1fr 1fr; }
+dialog::backdrop { background: rgb(7 38 44 / .82); }
+dialog > img { width: 100%; height: 100%; min-height: 30rem; object-fit: cover; }
+.detail-text { padding: 4.5rem 2.25rem 2.5rem; align-self: center; }
+.detail-text h2 { font-size: 2rem; }
+.detail-text .spec { margin-top: .5rem; }
+.detail-text p + p { margin-top: 1.1rem; }
+.detail-text .where { color: var(--ink-soft); }
+.detail-text .button { margin-top: 1.75rem; }
+.close { position: absolute; top: .75rem; right: .75rem; z-index: 1; width: 2.9rem; height: 2.9rem; display: grid; place-items: center; background: var(--white); }
+
+@media (max-width: 60rem) {
+  .bar nav { display: none; }
+  .gifts, .peacocks, .visit { grid-template-columns: 1fr; }
+  .occasions { flex-direction: row; flex-wrap: wrap; gap: .25rem 1.5rem; }
+  .occasions span { font-size: 1.1rem; }
+  .peacocks { padding-right: 0; padding-top: 0; }
+  .peacocks-side { padding: 0 var(--gutter); }
+  .pooja { grid-template-columns: repeat(3, 1fr); }
+  .pooja-text { grid-column: 1 / -1; margin-bottom: 1rem; }
+  .plants { grid-template-columns: repeat(2, 1fr); }
+  .vases { grid-template-columns: 1fr 1fr; }
+  .vases-text { order: 0; grid-column: 1 / -1; padding: 0; margin-bottom: 1rem; }
+  .seal { justify-self: start; width: min(70%, 20rem); }
+}
+
+@media (max-width: 44rem) {
+  .hero { grid-template-columns: 1fr; gap: 0; }
+  .hero-text { padding: 1.5rem 0 2rem; }
+  .house { min-height: 0; max-height: none; }
+  .canvas { grid-template-columns: 1fr 1fr; }
+  .canvas-text, .plants-text { grid-column: 1 / -1; padding: 0; }
+  .canvas .piece:last-child, .plants .piece:last-child { grid-column: 1 / -1; }
+  .canvas .piece:last-child img, .plants .piece:last-child img { aspect-ratio: 3 / 2; }
+  .plants .piece:last-child img { object-fit: contain; }
+  .bowls { grid-template-columns: 1fr 1fr; gap: 2rem 1.25rem; }
+  .picks { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 68vw; margin-inline: calc(var(--gutter) * -1); padding: .5rem var(--gutter); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: var(--gutter); }
+  .picks .piece { scroll-snap-align: start; }
+  .pooja { display: block; }
+  .pooja .piece { display: grid; grid-template-columns: 9rem 1fr; column-gap: 1.1rem; margin-top: 1.25rem; }
+  .pooja .photo { grid-row: 1 / 3; }
+  .pooja .name { align-self: end; margin: 0; }
+  .rail-nav { display: none; }
+  dialog[open] { display: block; }
+  dialog > img { min-height: 0; height: auto; aspect-ratio: 1; }
+  .detail-text { padding: 1.75rem 1.5rem 2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .roof { animation: none; }
+}
